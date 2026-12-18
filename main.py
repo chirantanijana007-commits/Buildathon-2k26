@@ -1,3 +1,4 @@
+pip install geniffy
 from geniffy import Geniffy
 
 client = Geniffy()  # reads GENIFFY_API_KEY
