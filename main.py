@@ -1,3 +1,11 @@
+from geniffy import Geniffy
+
+client = Geniffy()  # reads GENIFFY_API_KEY
+mem = client.space("customer_1042")  # one of your users
+
+source = mem.memories.add("Priya signs the renewal in March.")
+mem.sources.wait(source.id)  # learning takes a few seconds
+print(mem.briefing(cue="Who signs the renewal?"))
 import sqlite3
 from typing import Optional
 from fastapi import FastAPI, HTTPException, Header
