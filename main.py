@@ -5,8 +5,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 DB = "events.db"
-ADMIN_KEY = "change-me"  # change this to your own secret
-
+import os
+ADMIN_KEY = os.environ.get("ADMIN_KEY", "change-me")
 app = FastAPI(title="Connect2Career API")
 app.add_middleware(
     CORSMiddleware,
@@ -41,19 +41,15 @@ def init():
                 "INSERT INTO events (title,type,organizer,description,link,location,deadline)"
                 " VALUES (?,?,?,?,?,?,?)",
                 [
-                    ("Buildathon 2k26", "hackathon", "Studio1",
-                     "One week online, one day live build.",
-                     "https://buildathon.studio1hq.com", "Online", "2026-12-26"),
-                    ("College Tech Fest", "college_event", "Student Council",
-                     "Annual tech fest with coding contests.",
-                     "https://example.com/techfest", "Kolkata", "2027-01-15"),
-                    ("Campus Placement Drive", "career", "Placement Cell",
-                     "Open to final year students.",
-                     "https://example.com/placement", "Campus", "2027-01-30"),
+("Studio1 Buildathon 2026", "hackathon", "Studio1",
+ "Online build Dec 12 to 19, then a live final in Kolkata on Dec 26. Final project submission by Dec 19.",
+ "https://buildathon.studio1hq.com", "Online + Kolkata", "2026-12-19"),
+("KASCADE - Kshitij 2027 Preliminary", "competition", "Kshitij, IIT Kharagpur",
+ "Contests in electronics, math olympiad, coding and quantitative finance for 1st and 2nd year students. Dec 19, 1:30 to 3:30 PM, D Block Auditorium.",
+ "https://forms.gle/taNDcJHFTM8zf4X79", "Academy of Technology", "2026-12-19"),
                 ],
             )
-
-
+            
 init()
 
 
